@@ -1,0 +1,4 @@
+interface:
+  display_name: "Process Map Generator"
+  short_description: "Turn workshop sticky notes into a shared process map"
+  default_prompt: "Use $process-map-generator to capture my workshop map and show me the diagram for review."
