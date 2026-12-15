@@ -3,9 +3,9 @@ name: process-map-generator-drawing
 description: Transcribe and render the process map.
 metadata:
   schema: "pgs/document/v4"
-  version: "26.12.9"
-  update_summary: "Move the skill project under the skills directory"
-  updated_at: "Tue 15 Dec 2026 at 06:59:40 pm AEDT (+11:00)"
+  version: "26.12.10"
+  update_summary: "Derive export paths and protect existing maps"
+  updated_at: "Tue 15 Dec 2026 at 09:48:56 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
@@ -82,17 +82,25 @@ From the package directory, substitute actual file paths in these commands. Keep
 
 ```sh
 python3 -B scripts/render.py map.json > review.txt
-python3 -B scripts/render.py map.json --approved review.txt --output claim.md
-python3 -B scripts/render.py map.json --draft --output claim-draft.md
+python3 -B scripts/render.py map.json --approved review.txt --folder "/chosen/folder"
+python3 -B scripts/render.py map.json --draft --folder "/chosen/folder"
 ```
 
-Run only the first command for review. Read the private Markdown preview and any warnings. Use the [full chat handoff](../SKILL.md#show-the-map) with the checked diagram and key. Keep the saved legend unchanged. Compare all details to the participant's source, including the name and state. Use a fenced text block. Regenerate after every edit. Only after explicit approval run the second command. The third is an alternative for an explicitly requested unfinished copy. Use a descriptive process filename in an accessible location. Preserve existing files. Follow the delivery checks below.
+Run only the first command for review. Read the private Markdown preview and any warnings. Use the [full chat handoff](../SKILL.md#show-the-map) with the checked diagram and key. Keep the saved legend unchanged. Compare all details to the participant's source, including the name and state. Use a fenced text block. Regenerate after every edit. Only after explicit approval run the second command. The third is an alternative for an explicitly requested unfinished copy. Use the [save location handoff](../SKILL.md#choose-the-save-location) before export. Pass the resolved directory as a single literal argument. Preserve existing files. Follow the delivery checks below.
 
 If Python cannot run, apply [the same rules](layout.md) using available code, or manually only if code execution is unavailable. Never claim checks you could not perform.
 
 
+## Export Filenames
+
+Run `python3 -B scripts/render.py map.json --filename` to preview the name without writing. Add `--draft` for an explicitly requested draft. Use the same naming rules for manual exports.
+
+Normalise the name with Unicode NFKC, lowercase it, replace each ampersand with the word "and" surrounded by spaces and remove straight and curly apostrophes. Replace each run of other non-alphanumeric characters with one hyphen and trim outer hyphens. Strip repeated trailing `-process-map` suffixes and append `-process-map.md` once. Use `process-map.md` for an empty result or the name "Process Map". Keep the original title in the file.
+
+For example, "Lead Capture & Follow-Up" becomes `lead-capture-and-follow-up-process-map.md`. Insert `-draft` before the extension for drafts. For an agreed numbered copy, add `--copy-number 2` or the next unused number to both preview and export. Insert the number after `process-map`, as in `claim-process-map-2-draft.md`. If another file appears during saving, offer the choice again.
+
 ## Recover and Deliver
 
-When resuming, transcribe the saved draft exactly before changing anything. Run `python3 -B scripts/render.py map.json --resume claim-draft.md` to compare it with the saved file. If the check fails, compare the original and reconstruction, correct transcription errors and check again. If an older layout differs, compare the notes, connections and markers directly before proceeding. Never overwrite the original or claim an automated match that failed.
+When resuming, transcribe the saved draft exactly before changing anything. Run `python3 -B scripts/render.py map.json --resume claim-process-map-draft.md` to compare it with the saved file. If the check fails, compare the original and reconstruction, correct transcription errors and check again. If an older layout differs, compare the notes, connections and markers directly before proceeding. Never overwrite the original or claim an automated match that failed.
 
-After export, reopen the file and compare all four sections with the approved preview or requested draft. The script retries a readback discrepancy once. If an error persists, keep the review, correct the cause and retry under a fresh filename. If map content changed, obtain approval again. Supply an accessible attachment or link and identify unfinished drafts clearly. If a link fails, retry delivery from the verified file. If blocked, explain what remains and preserve the participant's work. Remove private working copies after successful delivery.
+After export, reopen the file and compare all four sections with the approved preview or requested draft. The script retries a readback discrepancy once. If an error persists, keep the review, correct the cause and retry with the agreed destination and collision rules. If map content changed, obtain approval again. Supply an accessible attachment or link and identify unfinished drafts clearly. If a link fails, retry delivery from the verified file. If blocked, explain what remains and preserve the participant's work. Remove private working copies after successful delivery.

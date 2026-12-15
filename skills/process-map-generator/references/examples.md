@@ -3,9 +3,9 @@ name: process-map-generator-examples
 description: Worked examples of capture, layout, navigation and corrections.
 metadata:
   schema: "pgs/document/v4"
-  version: "26.12.12"
-  update_summary: "Move the skill project under the skills directory"
-  updated_at: "Tue 15 Dec 2026 at 06:59:40 pm AEDT (+11:00)"
+  version: "26.12.13"
+  update_summary: "Link filename examples to the export rules"
+  updated_at: "Tue 15 Dec 2026 at 09:48:56 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
@@ -89,7 +89,7 @@ If the first reply supplies both labels, include this line under What I Updated 
 
 ## Complete Output File
 
-Use a descriptive filename derived from the process name, such as `customer-enquiry-process-map.md`, `employee-onboarding-process-map.md` or `invoice-approval-process-map.md`. Keep independent processes in separate files and preserve unrelated existing files.
+Use the [export filename rules](drawing.md#export-filenames) to derive the filename from the process name, such as `customer-enquiry-process-map.md`, `employee-onboarding-process-map.md` or `invoice-approval-process-map.md`. Keep independent processes in separate files and preserve unrelated existing files.
 
 For an approved file, include exactly four elements in the participant's document, in order – the process name as the title, the selected state as a single bullet under Process State, the workshop colour legend and the numbered diagram. The example below uses two triggers and two resulting outcomes. The parent identifier field is four characters wide, so the first child starts at column 8.
 

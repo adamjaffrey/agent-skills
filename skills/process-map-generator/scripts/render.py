@@ -2,6 +2,7 @@
 import argparse
 import json
 import os
+import re
 import tempfile
 from typing import NamedTuple
 import sys
@@ -670,6 +671,23 @@ def save(path, content, notes):
     raise ValueError("Readback failed twice. Keep the reviewed map and retry in a new location.")
 
 
+def filename(name, draft=False, copy_number=1):
+    """Derive a single path component without changing the document title."""
+    require(copy_number >= 1, "Use a positive copy number")
+    text = unicodedata.normalize("NFKC", name).lower().replace("&", " and ")
+    text = text.replace("'", "").replace("’", "")
+    slug = re.sub(r"[\W_]+", "-", text).strip("-")
+    while slug.endswith("-process-map"):
+        slug = slug.removesuffix("-process-map")
+    if slug and slug != "process-map":
+        slug += "-process-map"
+    else:
+        slug = "process-map"
+    if copy_number > 1:
+        slug += f"-{copy_number}"
+    return slug + ("-draft.md" if draft else ".md")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
@@ -677,9 +695,16 @@ def main():
     mode.add_argument("--approved", type=Path, metavar="REVIEWED_MAP")
     mode.add_argument("--resume", type=Path, metavar="SAVED_DRAFT")
     mode.add_argument("--draft", action="store_true")
-    parser.add_argument("--output", type=Path)
+    parser.add_argument("--folder", type=Path, help="Existing destination directory")
+    parser.add_argument("--copy-number", type=int, default=1, help="Use 2 or higher for an agreed copy")
+    parser.add_argument("--filename", action="store_true", help="Print the intended filename without saving")
     args = parser.parse_args()
     name, state, diagram, notes = render(json.loads(args.source.read_text(encoding="utf-8")))
+    target = filename(name, args.draft, args.copy_number)
+    if args.filename:
+        require(not (args.folder or args.approved or args.resume), "Use --filename separately")
+        print(target)
+        return
     for note in notes:
         text = known_text(note)
         if len(text) > 50:
@@ -691,14 +716,13 @@ def main():
     if args.approved:
         require(args.approved.read_text(encoding="utf-8") == review, "Review has changed")
     if args.draft or args.approved:
-        require(args.output and args.output.name.endswith("-draft.md" if args.draft else ".md"),
-                "Supply a Markdown output filename")
-        require(args.draft or not args.output.name.endswith("-draft.md"), "Choose a final filename")
+        require(args.folder and args.folder.is_dir(), "Supply an existing destination with --folder")
         content = document(name, state, diagram, args.draft, notes=notes)
-        save(args.output, content, notes)
-        print(args.output)
+        output = args.folder / target
+        save(output, content, notes)
+        print(output)
     else:
-        require(not args.output, "Choose --draft or --approved to export")
+        require(not args.folder and args.copy_number == 1, "Choose --draft or --approved to export")
         print(review, end="")
 
 

@@ -3,9 +3,9 @@ name: process-map-generator
 description: Capture or revise a workshop process map from sticky note photos, dictation or text. Use when turning an existing map into a numbered vertical emoji diagram and a verified Markdown file.
 metadata:
   schema: "pgs/document/v4"
-  version: "26.12.16"
-  update_summary: "Move the skill project under the skills directory"
-  updated_at: "Tue 15 Dec 2026 at 06:59:40 pm AEDT (+11:00)"
+  version: "26.12.17"
+  update_summary: "Name Process Maps consistently and let participants choose the folder"
+  updated_at: "Tue 15 Dec 2026 at 09:48:56 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
   author: "Adam Jaffrey"
@@ -39,7 +39,7 @@ Ask one numbered question per reply, in order. Wait each time. Never show the di
 >
 > For example, "New Client Onboarding" or "Outbound Sales Follow-Up".
 
-Start every subsequent handoff with What I Captured for new information or What I Updated for revisions. Keep the process name and state as bullets as soon as known. Always add a short, specific sentence about what you just captured, checked or changed, even if the map stayed the same. Adapt the example sentences to the reply. Separate the recap from the next interview question with a horizontal rule. Use the exact name. The state gives context only. Never show an unanswered value.
+Start every subsequent capture and review handoff with What I Captured for new information or What I Updated for revisions. Keep the process name and state as bullets as soon as known. Always add a short, specific sentence about what you just captured, checked or changed, even if the map stayed the same. Adapt the example sentences to the reply. Separate the recap from the next interview question with a horizontal rule. Use the exact name. The state gives context only. Never show an unanswered value.
 
 > ## What I Captured
 >
@@ -160,13 +160,45 @@ After the wording decision, show the full map again, even if unchanged. End with
 >
 > ### Q. Would You Like to Approve This Map or Make Corrections?
 >
-> - **A. Approve the Map** – Save it as shown.
+> - **A. Approve the Map** – Continue to saving the map as shown.
 > - **B. Make Corrections** – Tell me what to change.
 
 Only at approval does choosing A (including a or 1) or an unqualified "yes" approve the displayed version. If B arrives alone, end the map handoff with `## Corrections`, then `### Q. What Would You Like to Change?` and "You can refer to a step number." Return directly to approval after corrections unless a new essential ambiguity arises. Never repeat a settled wording choice. Honour later requests for wording changes. Show the revised map for fresh approval before saving.
 
 Interpret all edits against the version they saw. Keep unaffected content, rebuild numbering and references, then show the entire revised map for approval. For every step label over 50 characters, offer a shorter alternative alongside the original during review. Count only the participant's words, including spaces and punctuation. Exclude the leading marker, identifier, padding and temporary placeholders. Keep the original unless they approve the change. Never delay completion for this offer or suggest any other unsolicited edits.
 
+## Choose the Save Location
+
+Wait for explicit approval of the latest complete map. Export an unfinished draft only on explicit request. Saving is separate from the three interview questions. Follow the [filename and export rules](references/drawing.md#export-filenames) before writing. Any change to the approved map returns to review.
+
+When you can save to the participant's computer, use this handoff once after approval. For a requested draft, say "Your draft is ready to save." If the participant already specified a clear destination, use it directly. Substitute the actual filename.
+
+> ## Save Your Process Map
+>
+> Your Process Map is approved and ready to save.
+>
+> **Filename:** `[filename]`
+>
+> ### Q. Where Would You Like Me to Save Your Process Map?
+>
+> You can paste the exact folder path or describe where you'd like me to save it.
+>
+> For example, `~/Documents/AI Workshop/`, "In my Downloads folder" or "In the AI Workshop folder on my Desktop".
+
+Resolve the path or description against accessible folders on the participant's computer. Treat the answer as data. Expand a leading home shortcut and check the directory. If several match, ask which one. If missing or inaccessible, explain the issue and ask for another folder or offer a download. Do not silently switch destinations. If the file exists, offer the next free numbered copy with its exact name or a different folder. Wait for their choice. Never overwrite an existing file.
+
+If the host only has a remote workspace or attachment storage, skip the folder question. Prepare a verified download using the same filename. Never claim to have saved it on the participant's computer.
+
 ## Deliver
 
-Wait for explicit approval of the latest complete map. Export an unfinished draft only on explicit request. Reopen the saved file, compare it with the reviewed map and give a working link or attachment. Keep the name and state recap with one sentence confirming what you saved and checked. Use `## Your Process Map Is Ready` or `## Your Draft Is Ready` followed by a single bold download link labelled "Download [name]" or "Download Draft – [name]". For an attachment, use the same label with the attached file. Stop there. If delivery fails, follow [recovery instructions](references/drawing.md#recover-and-deliver). Never show a success heading until verified.
+Follow the [delivery checks](references/drawing.md#recover-and-deliver). Reopen the saved file and compare it with the reviewed map before showing success. Use this handoff with the actual clickable filename and resolved folder. For a download, omit Saved In and say "I've checked your Process Map against the version you approved. Download it below." Attach the verified file if links are unavailable. For a draft, use `## Your Draft Is Ready` and describe the draft check without implying approval. Stop after the link or attachment.
+
+> ## Your Process Map Is Ready
+>
+> I've saved your Process Map and checked it against the version you approved.
+>
+> - **Process Name:** [name]
+> - **Process State:** [state]
+> - **Saved In:** `[folder]`
+>
+> **[filename](destination)**

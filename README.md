@@ -3,9 +3,9 @@ name: agent-skills
 description: Browse agent skills by Adam Jaffrey and find their distribution history.
 metadata:
   schema: "pgs/document/v4"
-  version: "26.12.6"
+  version: "26.12.7"
   update_summary: "Refresh the skill catalogue"
-  updated_at: "Tue 15 Dec 2026 at 07:34:39 pm AEDT (+11:00)"
+  updated_at: "Tue 15 Dec 2026 at 10:07:28 pm AEDT (+11:00)"
   updated_by: "Adam Jaffrey"
   update_assisted_by_agent: "ChatGPT Codex"
 ---
@@ -21,9 +21,9 @@ Wavelength Creative distributes agent skills by Adam Jaffrey. Each skill include
 - [business-dna-extractor](skills/business-dna-extractor/) v26.12.6 — Research a business website and one user-selected folder of business documents, then draft, clarify, approve, write, and verify the canonical `projects/dna/BUSINESS.md` file. Use when a user wants to create, populate, rebuild, or improve their Business DNA or `BUSINESS.md` context file quickly from source material while preserving its simple frontmatter and five-section structure.
 - [create-dna-folder](skills/create-dna-folder/) v26.12.11 — Create and verify a `dna` subfolder inside an existing standard `projects` folder, containing starter `USER.md` and `BUSINESS.md` context documents with the `pgs/document/v4` metadata schema, then ask whether to configure Codex, Claude, or both to load those documents when relevant. Use when a user is setting up Business DNA, personal and business context files, or the DNA workspace that follows creation of their standard projects directory.
 - [create-projects-folder](skills/create-projects-folder/) v26.12.11 — Create and verify a safe parent folder for code repositories on macOS or Windows. Use when a user is setting up a computer for development, wants a `projects` directory, needs a repository workspace folder, or asks Codex to prepare the standard location in which future repositories will be stored.
-- [process-map-generator](skills/process-map-generator/) v26.12.19 — Capture or revise a workshop process map from sticky note photos, dictation or text. Use when turning an existing map into a numbered vertical emoji diagram and a verified Markdown file.
+- [process-map-generator](skills/process-map-generator/) v26.12.20 — Capture or revise a workshop process map from sticky note photos, dictation or text. Use when turning an existing map into a numbered vertical emoji diagram and a verified Markdown file.
 - [system-blueprint-creator](skills/system-blueprint-creator/) v26.12.8 — Conduct a ten-question interview beginning with a project name and including a conditional process-replacement follow-up, create and review SYSTEM-BLUEPRINT.md for one to three selected AI workflow steps, and explain how the participant can start a separate build session. Use to define a bounded first AI build from a future-state workflow.
-- [system-brick-builder](skills/system-brick-builder/) v26.12.5 — Interview a participant about inputs, outputs, rules and success criteria, then help them build and test one working component of a business AI system. Use when starting a small build from an idea.
+- [system-brick-builder](skills/system-brick-builder/) v26.12.6 — Interview a participant about inputs, outputs, rules and success criteria, then help them build and test one working component of a business AI system. Use when starting a small build from an idea.
 - [system-build-assistant](skills/system-build-assistant/) v26.12.6 — Implement a reviewed SYSTEM-BLUEPRINT.md in the current build session. Inspect and research the actual build, recommend a practical approach, and deliver the selected scope through Make it work, Make it better, and optional Make it automatic. Use when a participant uploads their reviewed Blueprint and asks to build it; not for editing this skill or conducting the Blueprint interview.
 
 Install one skill by replacing SKILL_NAME with a name above.
